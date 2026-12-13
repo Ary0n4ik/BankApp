@@ -11,15 +11,31 @@ namespace BankServer
     internal class Program
     {
         static Wallet _wallet;
-        static string _accountsPath = @"/data/accounts.txt";
-        static string _templatePath = @"/data/bank template.html";
+        static string _accountsPath = "accounts.txt";
+        static string _templatePath = "bank template.html";
         static string[] codes;
         static double[] rates;
 
-        static void Main(string[] args)
-        {
+
 
     
+       
+
+        static void Main(string[] args)
+        {
+            
+            if (!File.Exists(_templatePath))
+            {
+                File.WriteAllText(_templatePath, "<html><body><h1>Сайт работает!</h1><p>Шаблон не загружен.</p></body></html>");
+            }
+
+            
+            if (!File.Exists(_accountsPath))
+            {
+                File.WriteAllText(_accountsPath, "1001\n5000,00\n\n"); 
+            }
+
+
             HttpListener server = new HttpListener();
             server.Prefixes.Add($"http://*:{Environment.GetEnvironmentVariable("PORT") ?? "8080"}/");
             server.Start();
