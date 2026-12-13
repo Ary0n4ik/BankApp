@@ -37,7 +37,7 @@ namespace BankServer
 
 
             HttpListener server = new HttpListener();
-            server.Prefixes.Add($"http://*:{Environment.GetEnvironmentVariable("PORT") ?? "8080"}/");
+            server.Prefixes.Add("http://localhost:8080/");
             server.Start();
             
 
