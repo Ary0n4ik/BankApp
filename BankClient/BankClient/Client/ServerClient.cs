@@ -6,7 +6,7 @@ namespace BankClient.Client
     public class ServerClient
     {
         private HttpClient _http = new HttpClient();
-        private string _url = "https://bankserver-aryon4ik.msk1.amvera.tech"; 
+        private string _url = "http://localhost:8080"; 
 
         public string GetAccounts()
         {
