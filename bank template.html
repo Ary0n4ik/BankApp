@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Банк</title>
+<style>
+  body { margin: 0; background: #f1f5f4; color: #222; font: 16px/1.5 Arial, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 24px 16px; }
+  h1 { text-align: center; color: #2f7d6d; }
+  h2 { margin: 0 0 12px; font-size: 18px; }
+
+  .card { background: #fff; padding: 20px; margin-bottom: 16px;
+          border-radius: 12px; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+
+  .msg { padding: 12px; margin-bottom: 16px; border-radius: 8px; }
+  .msg:empty { display: none; }
+  .ok { background: #dff3ea; color: #1b5e43; }
+  .err { background: #fde8e6; color: #8a2a22; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 8px; text-align: left; border-bottom: 1px solid #e5ebe9; }
+  .num { text-align: right; }
+
+  label { display: block; margin-bottom: 10px; color: #666; font-size: 14px; }
+  input, select { display: block; width: 100%; padding: 10px; margin-top: 4px;
+                  font-size: 16px; border: 1px solid #ccd6d3; border-radius: 8px; }
+  button { padding: 10px 18px; font-size: 16px; color: #fff; background: #2f7d6d;
+           border: 0; border-radius: 8px; cursor: pointer; }
+  button:hover { background: #25645a; }
+  .red { background: #b4443a; }
+  pre { white-space: pre-wrap; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+
+  <h1>Мой банк</h1>
+
+  <div class="msg {{message_class}}">{{message}}</div>
+
+  <div class="card">
+    <h2>Мои счета</h2>
+    <table>
+      <tr><th>Номер</th><th>Валюта</th><th class="num">Баланс</th><th class="num">В рублях</th></tr>
+      {{accounts_rows}}
+    </table>
+    <p>{{accounts_empty}}</p>
+  </div>
+
+  <div class="card">
+    <h2>Открыть счёт</h2>
+    <form method="post" action="/web/create">
+      <label>Номер счёта <input name="number" placeholder="1001" required></label>
+      <label>Валюта <select name="currency">{{currency_options}}</select></label>
+      <button>Открыть</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Пополнить или снять</h2>
+    <form method="post" action="/web/deposit">
+      <label>Счёт <select name="number">{{account_options}}</select></label>
+      <label>Сумма <input name="sum" placeholder="100,50" required></label>
+      <label>Валюта (для рублёвого счёта — RUB) <select name="currency">{{currency_options}}</select></label>
+      <button>Пополнить</button>
+      <button formaction="/web/withdraw">Снять</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Выписка за 30 дней</h2>
+    <form method="get" action="/web/history">
+      <label>Счёт <select name="number">{{account_options}}</select></label>
+      <button>Показать</button>
+    </form>
+    <pre>{{history}}</pre>
+  </div>
+
+  <div class="card">
+    <h2>Закрыть счёт</h2>
+    <form method="post" action="/web/close">
+      <label>Закрыть счёт <select name="from">{{account_options}}</select></label>
+      <label>Остаток перевести на <select name="to">{{account_options}}</select></label>
+      <button class="red">Закрыть</button>
+    </form>
+  </div>
+
+</main>
+</body>
+</html>
